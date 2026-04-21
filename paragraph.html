@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Smart Paragraph Writer Pro – AI-Powered Chrome Extension</title>
+  <meta name="description" content="Generate custom-length paragraphs in seconds with AI. Yearly subscription ($2.99/year).">  
+  <style>
+    :root {
+      --primary: #1a73e8;
+      --primary-dark: #174ea6;
+      --success: #34a853;
+      --light-bg: #f8f9fa;
+      --text: #202124;
+      --gray: #5f6368;
+    }
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      line-height: 1.6;
+      color: var(--text);
+      background-color: white;
+    }
+    .container {
+      width: 100%;
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    header {
+      padding: 60px 0 40px;
+      text-align: center;
+    }
+    h1 {
+      font-size: 2.5rem;
+      margin-bottom: 16px;
+      color: var(--text);
+    }
+    .subtitle {
+      font-size: 1.2rem;
+      color: var(--gray);
+      max-width: 600px;
+      margin: 0 auto 30px;
+    }
+    .cta-button {
+      display: inline-block;
+      background: var(--primary);
+      color: white;
+      text-decoration: none;
+      padding: 12px 32px;
+      border-radius: 6px;
+      font-size: 1.1rem;
+      font-weight: 500;
+      transition: background 0.2s;
+    }
+    .cta-button:hover {
+      background: var(--primary-dark);
+    }
+    .features {
+      padding: 60px 0;
+      background: var(--light-bg);
+    }
+    .section-title {
+      text-align: center;
+      font-size: 2rem;
+      margin-bottom: 40px;
+    }
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+    }
+    .back-btn {
+            display: inline-block;
+            margin-top: 16px;
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            transition: opacity 0.2s;
+        }       
+
+    .back-btn:hover {
+        opacity: 0.8;
+    }
+    .feature-card {
+      background: white;
+      padding: 24px;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+      text-align: center;
+    }
+    .feature-card h3 {
+      margin: 16px 0 12px;
+      font-size: 1.3rem;
+    }
+    .screenshot {
+      padding: 40px 0;
+      text-align: center;
+    }
+    .screenshot img {
+      max-width: 100%;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+      border: 1px solid #eee;
+    }
+    .how-to {
+      padding: 60px 0;
+      text-align: center;
+    }
+    .steps {
+      max-width: 700px;
+      margin: 30px auto 0;
+      text-align: left;
+    }
+    .step {
+      display: flex;
+      margin-bottom: 24px;
+    }
+    .step-number {
+      flex-shrink: 0;
+      width: 32px;
+      height: 32px;
+      background: var(--primary);
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-right: 16px;
+      font-weight: bold;
+    }
+    footer {
+      text-align: center;
+      padding: 40px 0;
+      color: var(--gray);
+      font-size: 0.9rem;
+    }
+    @media (max-width: 600px) {
+      h1 { font-size: 2rem; }
+      .subtitle { font-size: 1rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>✍️ Smart Paragraph Writer Pro</h1>
+      <!-- Added Back to Main Page button -->
+      <a href="index.html" class="back-btn">← Back to Main Page</a>
+      <p class="subtitle">Generate custom-length, AI-powered paragraphs in seconds — right from your browser. Yearly Pro access ($2.99/year).</p>
+      <!-- Updated CTA to point to NEW Stripe Link -->
+      <a href="https://buy.stripe.com/4gMbJ00xS6MqemF5nu38401" class="cta-button" target="_blank">
+        Get Pro for $2.99/year
+      </a>
+    </header>
+
+    <section class="features">
+      <h2 class="section-title">Why Writers Love Pro</h2>
+      <div class="feature-grid">
+        <div class="feature-card">
+          <h3>🎯 On-Demand Content</h3>
+          <p>Need a 300-character product description? A 500-char blog intro? Get it in one click.</p>
+        </div>
+        <div class="feature-card">
+          <h3>🔒 Your Data, Safe</h3>
+          <p>No data stored. Your API key stays in your browser session only.</p>
+        </div>
+        <div class="feature-card">
+          <h3>⚡ Fast & Reliable</h3>
+          <p>Powered by premium AI models. One-time payment for a full year of access.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="screenshot">
+      <img src="screenshot.png" alt="Smart Paragraph Writer in action" width="500">
+      <p style="margin-top: 12px; color: var(--gray);">Generate, copy, and go — all in one popup.</p>
+    </section>
+
+    <section class="how-to">
+      <h2 class="section-title">How to Get Started</h2>
+      <div class="steps">
+        <div class="step">
+          <div class="step-number">1</div>
+          <div>Click "Get Pro" to purchase your yearly access.</div>
+        </div>
+        <div class="step">
+          <div class="step-number">2</div>
+          <div>After payment, you'll receive an activation code.</div>
+        </div>
+        <div class="step">
+          <div class="step-number">3</div>
+          <div>Install the extension from the Chrome Web Store.</div>
+        </div>
+        <div class="step">
+          <div class="step-number">4</div>
+          <div>Enter your activation code in the extension to unlock Pro features!</div>
+        </div>
+      </div>
+      <!-- Updated CTA to point to NEW Stripe Link -->
+      <a href="https://buy.stripe.com/4gMbJ00xS6MqemF5nu38401" class="cta-button" style="margin-top: 30px;" target="_blank">
+        Unlock Pro Now
+      </a>
+    </section>
+
+    <footer>
+      <p>Smart Paragraph Writer Pro is an independent Chrome extension. Not affiliated with Google or OpenRouter.</p>
+      <p style="margin-top: 8px;">
+        <a href="https://openrouter.ai" target="_blank">Powered by OpenRouter</a> • 
+        <a href="privacy.html">Privacy Policy</a>
+      </p>
+    </footer>
+  </div>
+</body>
+</html>

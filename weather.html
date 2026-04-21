@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>WeatherPro — Smart Weather in Your Browser</title>
+  <meta name="description" content="Get hyperlocal weather, severe alerts, and forecasts right in Chrome. Yearly $2.99 payment.">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;500;600;700&display=swap">
+  <style>
+    :root {
+      --primary: #4f46e5;
+      --primary-dark: #4338ca;
+      --success: #10b981;
+      --light: #f9fafb;
+      --gray: #64748b;
+      --dark: #0f172a;
+      --border: #e2e8f0;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--light);
+      color: var(--dark);
+      line-height: 1.6;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header */
+    header {
+      padding: 24px 0;
+      text-align: center;
+    }
+
+    .logo {
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      padding: 80px 0 60px;
+    }
+
+    .hero h1 {
+      font-size: 48px;
+      font-weight: 700;
+      margin-bottom: 20px;
+      line-height: 1.2;
+    }
+
+    .hero p {
+      font-size: 20px;
+      color: var(--gray);
+      max-width: 650px;
+      margin: 0 auto 32px;
+    }
+
+    .btn {
+      display: inline-block;
+      background: var(--primary);
+      color: white;
+      padding: 14px 36px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 18px;
+      transition: all 0.3s ease;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+    }
+
+    .btn:hover {
+      background: var(--primary-dark);
+      transform: translateY(-3px);
+      box-shadow: 0 6px 16px rgba(79, 70, 229, 0.4);
+    }
+
+    /* Features */
+    .section {
+      padding: 80px 0;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 36px;
+      margin-bottom: 50px;
+      color: var(--dark);
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+    }
+
+    .feature-card {
+      background: white;
+      padding: 32px;
+      border-radius: 16px;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+      transition: transform 0.3s;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-8px);
+    }
+
+    .feature-icon {
+      font-size: 42px;
+      margin-bottom: 18px;
+      color: var(--primary);
+    }
+
+    .feature-card h3 {
+      font-size: 20px;
+      margin-bottom: 12px;
+    }
+
+    /* Pricing */
+    .pricing-card {
+      max-width: 500px;
+      margin: 0 auto;
+      background: white;
+      padding: 50px 40px;
+      border-radius: 24px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+    }
+    .back-btn {
+      display: inline-block;
+      margin-top: 16px;
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 16px;
+      transition: opacity 0.2s;
+    }
+
+    .back-btn:hover {
+      opacity: 0.8;
+}
+
+    .price {
+      font-size: 56px;
+      font-weight: 700;
+      margin: 20px 0;
+      color: var(--primary);
+    }
+
+    .price-note {
+      color: var(--gray);
+      font-size: 16px;
+      margin-bottom: 24px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: #ecfdf5;
+      color: var(--success);
+      padding: 6px 16px;
+      border-radius: 20px;
+      font-weight: 600;
+      margin-top: 12px;
+    }
+
+    /* FAQ */
+    .faq-item {
+      background: white;
+      margin-bottom: 16px;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+
+    .faq-question {
+      padding: 20px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .faq-answer {
+      padding: 0 20px;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease, padding 0.3s ease;
+      color: var(--gray);
+    }
+
+    .faq-item.active .faq-answer {
+      padding: 0 20px 20px;
+      max-height: 200px;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 40px 0;
+      color: var(--gray);
+      font-size: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .hero h1 { font-size: 36px; }
+      .hero p { font-size: 18px; }
+      .section { padding: 60px 0; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="logo">🌤️ WeatherPro</div>
+      <a href="index.html" class="back-btn">← Back to Main Page</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container">
+        <h1>Weather Intelligence, Right in Chrome</h1>
+        <p>Real-time forecasts, severe weather alerts, and hyperlocal data all in one click. Yearly Payment.</p>
+        <a href="#" id="checkout-button" class="btn">✨ Get Premium for $2.99</a>
+        <div class="badge">✅ 100% Secure Checkout • One Year Access</div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="section" style="background: white;">
+      <div class="container">
+        <h2 class="section-title">Why Users Love WeatherPro</h2>
+        <div class="features-grid">
+          <div class="feature-card">
+            <div class="feature-icon">📍</div>
+            <h3>Precise Location</h3>
+            <p>Uses GPS for accurate weather at your exact coordinates.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">⛈️</div>
+            <h3>Severe Alerts</h3>
+            <p>Get notified before storms, heatwaves, or snow hit.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">📊</div>
+            <h3>Detailed Forecasts</h3>
+            <p>Temperature, wind, humidity, UV index, and more.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">🔒</div>
+            <h3>Privacy First</h3>
+            <p>No data sold. No tracking. Just weather.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing -->
+    <section class="section">
+      <div class="container">
+        <h2 class="section-title">Simple, Yearly Payment</h2>
+        <div class="pricing-card">
+          <h3>WeatherPro Premium</h3>
+          <div class="price">$2.99</div>
+          <div class="price-note">One payment. One Year access.</div>
+          <a href="#" id="checkout-button-bottom" class="btn">🔒 Secure Checkout with Stripe</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" style="background: white;">
+      <div class="container">
+        <h2 class="section-title">Frequently Asked Questions</h2>
+        <div class="faq-item">
+          <div class="faq-question">How do I install the extension?<span>▼</span></div>
+          <div class="faq-answer">After purchase, you’ll get a link to install WeatherPro from the Chrome Web Store.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question">Is this a subscription?<span>▼</span></div>
+          <div class="faq-answer">No! It’s a yearly $2.99 payment for access.</div>
+        </div>
+      
+        <div class="faq-item">
+          <div class="faq-question">Do you store my location?<span>▼</span></div>
+          <div class="faq-answer">No. Your location is used only to fetch weather and is never saved or shared.</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      &copy; 2025 WeatherPro. This product is independent and not affiliated with Google or Chrome.
+    </div>
+  </footer>
+
+  <!-- Stripe.js -->
+  <script src="https://js.stripe.com/v3/"></script>
+  <script>
+    // Replace with your actual Stripe Payment Link (easiest method)
+    const PAYMENT_LINK = 'https://buy.stripe.com/3cI28qeoI0o21zT03a38400';
+
+    function openCheckout() {
+      window.location.href = PAYMENT_LINK;
+    }
+
+    // FAQ Toggle
+    document.querySelectorAll('.faq-question').forEach(item => {
+      item.addEventListener('click', () => {
+        const faqItem = item.parentElement;
+        faqItem.classList.toggle('active');
+        const arrow = item.querySelector('span');
+        arrow.textContent = faqItem.classList.contains('active') ? '▲' : '▼';
+      });
+    });
+
+    // Buttons
+    document.getElementById('checkout-button').addEventListener('click', openCheckout);
+    document.getElementById('checkout-button-bottom').addEventListener('click', openCheckout);
+  </script>
+</body>
+</html>
